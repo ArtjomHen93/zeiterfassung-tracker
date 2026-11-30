@@ -89,6 +89,10 @@ public class Main {
 				return;
 			}
 
+			System.out.printf("%-4s | %-10s | %-13s | %-8s | %-9s | %s%n", "ID", "Datum", "Start - Ende", "Pause",
+					"Netto", "Notiz");
+			System.out.println("----------------------------------------------------------------------------");
+
 			int totalMinutes = 0;
 
 			for (WorkEntry entry : entries) {
@@ -96,12 +100,16 @@ public class Main {
 						entry.getBreakMinutes());
 				totalMinutes += netMinutes;
 
-				System.out.printf("#%d | %s | %s - %s | Pause: %d min | Netto: %s | %s%n", entry.getId(),
-						entry.getWorkDate(), entry.getStartTime(), entry.getEndTime(), entry.getBreakMinutes(),
-						calculator.formatMinutesAsHours(netMinutes), entry.getNote() != null ? entry.getNote() : "");
+				String startEnde = entry.getStartTime() + " - " + entry.getEndTime();
+				String pause = entry.getBreakMinutes() + " min";
+				String netto = calculator.formatMinutesAsHours(netMinutes);
+				String note = entry.getNote() != null ? entry.getNote() : "";
+
+				System.out.printf("#%-3d | %-10s | %-13s | %-8s | %-9s | %s%n", entry.getId(), entry.getWorkDate(),
+						startEnde, pause, netto, note);
 			}
 
-			System.out.println("----------------------------------------");
+			System.out.println("----------------------------------------------------------------------------");
 			System.out.println("Gesamte Netto-Arbeitszeit: " + calculator.formatMinutesAsHours(totalMinutes));
 
 		} catch (SQLException e) {
